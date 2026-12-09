@@ -41,9 +41,10 @@ func _ready() -> void:
 
 # --- Public API ---
 
-func open_new_tab(scene: PackedScene = null) -> void:
+## Returns false when the tab limit is reached.
+func open_new_tab(scene: PackedScene = null) -> bool:
 	if _tabs.size() >= MAX_TABS:
-		return
+		return false
 
 	var tab := BrowserTab.new()
 	_tabs.append(tab)
@@ -54,6 +55,7 @@ func open_new_tab(scene: PackedScene = null) -> void:
 		load_site(scene)
 
 	_update_new_tab_visibility()
+	return true
 
 
 func close_tab(index: int) -> void:

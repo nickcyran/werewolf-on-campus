@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/sites/trichat/trichat_message.gd" id="1_msg"]
+
+[node name="TrichatMessage" type="VBoxContainer"]
+theme_override_constants/separation = 0
+script = ExtResource("1_msg")
+
+[node name="UserRow" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+alignment = 2
+
+[node name="UserBubble" type="PanelContainer" parent="UserRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"TrichatUserBubble"
+
+[node name="UserText" type="Label" parent="UserRow/UserBubble"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TrichatUserText"
+autowrap_mode = 3
+
+[node name="AssistantBlock" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Author" type="Label" parent="AssistantBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TrichatAuthor"
+text = "TriChat"
+uppercase = true
+
+[node name="Text" type="RichTextLabel" parent="AssistantBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TrichatMessageBody"
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+visible_characters_behavior = 1
+
+[node name="Tags" type="HFlowContainer" parent="AssistantBlock"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6

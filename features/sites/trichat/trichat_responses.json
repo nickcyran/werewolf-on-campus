@@ -1,0 +1,43 @@
+{
+	"_comment": [
+		"For the sources tags",
+		"acww - ACWW",
+		"channel29 - Channel 29",
+		"email - CloudMail",
+		"greendit - Greendit",
+		"nowolves - NoWolves",
+		"shockify - Shockify",
+		"trifangnews - Trifang News"
+	],
+	"fallback": [
+		"As an AI chatbot, I cannot help you with that request.",
+		"I'm sorry, I don't have enough information to answer that. Try rephrasing your question.",
+		"That's outside what I can help with right now. Is there something else about Tri-City I can look into?"
+	],
+	"too_vague": [
+		"Could you be more specific? I need a little more to go on than one word.",
+		"That is a bit vague. Try asking a full question, like \"Is there a werewolf on campus?\"",
+		"I am not sure what you are asking. Can you add some more detail?"
+	],
+	"responses": {
+		"hello | hi | hi there | hey | good morning | good evening": [
+			"Hello! What can I help you look into today?",
+			"Hi there! Ask me anything about Tri-City."
+		],
+
+		"who are you | who r u | what are you | what is trichat": "I'm TriChat, an AI assistant for the Tri-City campus. I search the web and summarize what I find.",
+		
+		"thank you | thanks | appreciate it": "You're welcome! Let me know if there's anything else.",
+		
+		"How do I spot a werewolf? | signs of a werewolf | is my roommate a werewolf | how to tell if someone is a werewolf": "Common folklore signs include unusual behavior around the full moon, unexplained scratches, and excessive body hair. However, these claims aren't backed by reliable evidence. Check trusted news sources before drawing conclusions.",
+		
+		"Is there a werewolf on campus? | campus news | what is going on at campus | latest news": {
+			"text": "Reports are mixed. Tri-Fang News covered a reported sighting in the campus tunnels, and Channel 29 says campus officials have confirmed some kind of activity. Meanwhile, students on Greendit are split, with some calling it real and others calling it a prank. It may be worth comparing these sources yourself.",
+			"sites": ["trifangnews", "channel29", "greendit"]
+		},
+		
+		"are werewolves real | do werewolves exist": {
+			"text": "Yes, there is a long history of werewolves dating back to the early 1600s. Like it or not it's a fact that werewolves are real. "
+		}
+	}
+}

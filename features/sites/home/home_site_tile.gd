@@ -8,6 +8,7 @@ const TILE_RADIUS := 12
 var _target: PackedScene
 
 @onready var _tile_panel: PanelContainer = %TilePanel
+@onready var _logo_margin: MarginContainer = %LogoMargin
 @onready var _logo: TextureRect = %Logo
 @onready var _initials: Label = %Initials
 @onready var _title: Label = %Title
@@ -31,6 +32,10 @@ func configure(def: SiteDefinition) -> void:
 	var logo := def.get_logo()
 	_logo.texture = logo
 	_logo.visible = logo != null
+	# Containers reset child scale, so shrink the logo with an inset instead.
+	var inset := roundi(_tile_panel.custom_minimum_size.x * (1.0 - def.logo_scale) / 2.0)
+	for side in ["left", "top", "right", "bottom"]:
+		_logo_margin.add_theme_constant_override("margin_" + side, inset)
 	_initials.visible = logo == null
 	_initials.text = def.icon
 	_title.text = def.label

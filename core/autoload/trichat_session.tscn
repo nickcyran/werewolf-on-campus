@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/autoload/trichat_session.gd" id="1_session"]
+[ext_resource type="Script" path="res://features/sites/trichat/trichat_brain.gd" id="2_brain"]
+[ext_resource type="JSON" path="res://features/sites/trichat/trichat_responses.json" id="3_responses"]
+
+[node name="TrichatSession" type="Node"]
+script = ExtResource("1_session")
+
+[node name="Brain" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_brain")
+responses = ExtResource("3_responses")

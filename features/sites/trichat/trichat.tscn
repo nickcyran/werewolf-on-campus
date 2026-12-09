@@ -1,0 +1,281 @@
+[gd_scene format=3 uid="uid://bno0c1c6gotmw"]
+
+[ext_resource type="Script" uid="uid://87dyhcix5sf5" path="res://features/sites/trichat/trichat.gd" id="1_trichat"]
+[ext_resource type="Theme" uid="uid://db2uep3uvlf3" path="res://features/sites/trichat/trichat_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://features/sites/trichat/trichat_message.tscn" id="3_message"]
+[ext_resource type="Shader" uid="uid://bftian8dms7hb" path="res://features/sites/trichat/trichat_grid.gdshader" id="4_grid"]
+[ext_resource type="Script" uid="uid://yy3t7c65gcxe" path="res://ui/components/max_width_container.gd" id="5_max_width"]
+[ext_resource type="PackedScene" path="res://features/sites/trichat/trichat_thinking.tscn" id="6_thinking"]
+[ext_resource type="PackedScene" path="res://features/sites/trichat/trichat_site_tag.tscn" id="7_tag"]
+[ext_resource type="PackedScene" uid="uid://bqkh6hns1kohv" path="res://features/sites/nowolves/nowolves.tscn" id="8_nw"]
+[ext_resource type="PackedScene" uid="uid://jx04rrr7disu" path="res://features/sites/greendit/greendit.tscn" id="9_greendit"]
+[ext_resource type="PackedScene" uid="uid://cd1j70hcw1372" path="res://features/sites/email/email_client.tscn" id="10_email"]
+[ext_resource type="PackedScene" uid="uid://kgsdixpw20t6" path="res://features/sites/acww/acww_main.tscn" id="11_acww"]
+[ext_resource type="PackedScene" uid="uid://dxk3amp4h7q1w" path="res://features/sites/channel29/channel29_main.tscn" id="12_ch29"]
+[ext_resource type="PackedScene" uid="uid://c4ya7npfp4aot" path="res://features/sites/trifangnews/trifang_news.tscn" id="13_tfn"]
+[ext_resource type="PackedScene" uid="uid://dqt5k7rnx2p8c" path="res://features/sites/shockify/shockify.tscn" id="14_shockify"]
+[ext_resource type="Texture2D" uid="uid://bmbeo6guuv0jj" path="res://assets/logos/trichat_logo.png" id="15_logo"]
+
+[sub_resource type="ShaderMaterial" id="grid_material"]
+shader = ExtResource("4_grid")
+shader_parameter/line_color = Color(0.777255, 0.780392, 0.774118, 1)
+shader_parameter/cell_size = 34.0
+shader_parameter/line_width = 1.0
+shader_parameter/opacity = 0.7
+shader_parameter/fade_start = 0.29
+shader_parameter/edge_alpha = 0.55
+shader_parameter/mid_alpha = 0.2
+
+[sub_resource type="Animation" id="logo_spin_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="logo_spin"]
+resource_name = "spin"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0.0, 0.5235988, 1.0471976]
+}
+
+[sub_resource type="AnimationLibrary" id="logo_spin_lib"]
+_data = {
+&"RESET": SubResource("logo_spin_reset"),
+&"spin": SubResource("logo_spin")
+}
+
+[node name="Trichat" type="Control" unique_id=1652252273]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_theme")
+script = ExtResource("1_trichat")
+message_scene = ExtResource("3_message")
+site_tag_scene = ExtResource("7_tag")
+site_links = Dictionary[String, PackedScene]({
+"acww": ExtResource("11_acww"),
+"channel29": ExtResource("12_ch29"),
+"email": ExtResource("10_email"),
+"greendit": ExtResource("9_greendit"),
+"nowolves": ExtResource("8_nw"),
+"shockify": ExtResource("14_shockify"),
+"trifangnews": ExtResource("13_tfn")
+})
+thinking_scene = ExtResource("6_thinking")
+site_name = "TriChat"
+site_logo = ExtResource("15_logo")
+tile_color = Color(0.945098, 0.937255, 0.917647, 1)
+site_url = "www.trichat.ai/chat"
+
+[node name="BG" type="ColorRect" parent="." unique_id=977510372]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.945098, 0.937255, 0.917647, 1)
+
+[node name="Grid" type="ColorRect" parent="." unique_id=791455427]
+material = SubResource("grid_material")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Page" type="VBoxContainer" parent="." unique_id=1993380176]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="PanelContainer" parent="Page" unique_id=160878937]
+layout_mode = 2
+theme_type_variation = &"TrichatHeader"
+
+[node name="Brand" type="HBoxContainer" parent="Page/Header" unique_id=796194586]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LogoHolder" type="Control" parent="Page/Header/Brand" unique_id=1982256049]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Logo" type="TextureRect" parent="Page/Header/Brand/LogoHolder" unique_id=316567279]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(17, 17)
+mouse_filter = 2
+texture = ExtResource("15_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LogoSpin" type="AnimationPlayer" parent="Page/Header/Brand/LogoHolder" unique_id=1423767653]
+libraries/ = SubResource("logo_spin_lib")
+autoplay = &"spin"
+
+[node name="HeaderLabel" type="Label" parent="Page/Header/Brand" unique_id=1127386293]
+layout_mode = 2
+theme_type_variation = &"TrichatHeaderLabel"
+text = "TriChat"
+uppercase = true
+
+[node name="Main" type="MarginContainer" parent="Page" unique_id=1229142042]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="MainColumn" type="Container" parent="Page/Main" unique_id=834337998]
+layout_mode = 2
+script = ExtResource("5_max_width")
+max_width = 664.0
+
+[node name="TranscriptScroll" type="ScrollContainer" parent="Page/Main/MainColumn" unique_id=1476053449]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="TranscriptMargin" type="MarginContainer" parent="Page/Main/MainColumn/TranscriptScroll" unique_id=712739160]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 18
+
+[node name="Transcript" type="VBoxContainer" parent="Page/Main/MainColumn/TranscriptScroll/TranscriptMargin" unique_id=668335166]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 22
+
+[node name="Greeting" type="VBoxContainer" parent="Page/Main/MainColumn/TranscriptScroll/TranscriptMargin/Transcript" unique_id=2103509346]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="Page/Main/MainColumn/TranscriptScroll/TranscriptMargin/Transcript/Greeting" unique_id=844671468]
+layout_mode = 2
+theme_type_variation = &"TrichatHeading"
+text = "What can I help you look into?"
+
+[node name="Subheading" type="Label" parent="Page/Main/MainColumn/TranscriptScroll/TranscriptMargin/Transcript/Greeting" unique_id=503957110]
+layout_mode = 2
+theme_type_variation = &"TrichatSubheading"
+text = "Ask a question and TriChat will search the Tri-City web for you."
+autowrap_mode = 3
+
+[node name="Suggestions" type="HFlowContainer" parent="Page/Main/MainColumn/TranscriptScroll/TranscriptMargin/Transcript" unique_id=8335087]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Suggestion1" type="Button" parent="Page/Main/MainColumn/TranscriptScroll/TranscriptMargin/Transcript/Suggestions" unique_id=2102860782]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TrichatSuggestionButton"
+text = "How do I spot a werewolf?"
+
+[node name="Suggestion2" type="Button" parent="Page/Main/MainColumn/TranscriptScroll/TranscriptMargin/Transcript/Suggestions" unique_id=154889641]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TrichatSuggestionButton"
+text = "What is going on at campus?"
+
+[node name="Welcome" parent="Page/Main/MainColumn/TranscriptScroll/TranscriptMargin/Transcript" unique_id=1653820376 instance=ExtResource("3_message")]
+layout_mode = 2
+body = "Hi! I'm TriChat, your Tri-City campus assistant. Ask me anything and I'll do my best to help."
+
+[node name="ComposerMargin" type="MarginContainer" parent="Page" unique_id=178368566]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 10
+
+[node name="ComposerColumn" type="Container" parent="Page/ComposerMargin" unique_id=1533260753]
+layout_mode = 2
+script = ExtResource("5_max_width")
+max_width = 680.0
+
+[node name="Composer" type="PanelContainer" parent="Page/ComposerMargin/ComposerColumn" unique_id=149470663]
+layout_mode = 2
+theme_type_variation = &"TrichatComposer"
+
+[node name="ComposerVBox" type="VBoxContainer" parent="Page/ComposerMargin/ComposerColumn/Composer" unique_id=171050934]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Input" type="TextEdit" parent="Page/ComposerMargin/ComposerColumn/Composer/ComposerVBox" unique_id=1618393017]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_type_variation = &"TrichatInput"
+placeholder_text = "Reply to TriChat…"
+wrap_mode = 1
+scroll_fit_content_height = true
+
+[node name="ComposerActions" type="HBoxContainer" parent="Page/ComposerMargin/ComposerColumn/Composer/ComposerVBox" unique_id=1115703128]
+layout_mode = 2
+alignment = 2
+
+[node name="SendBtn" type="Button" parent="Page/ComposerMargin/ComposerColumn/Composer/ComposerVBox/ComposerActions" unique_id=324102699]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TrichatSendButton"
+text = "Send"
+
+[node name="Footer" type="MarginContainer" parent="Page" unique_id=1182487692]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 18
+
+[node name="Disclaimer" type="Label" parent="Page/Footer" unique_id=1100998754]
+layout_mode = 2
+theme_type_variation = &"TrichatFooter"
+text = "TriChat can be wrong. Check anything that matters."
+horizontal_alignment = 1

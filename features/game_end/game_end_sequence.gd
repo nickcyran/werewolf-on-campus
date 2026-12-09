@@ -134,3 +134,4 @@ func _reset_run() -> void:
 	DayClock.reset()
 	GameManager.reset()
 	Texting.reset()
+	TrichatSession.reset()

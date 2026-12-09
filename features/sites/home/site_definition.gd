@@ -5,6 +5,8 @@ extends Resource
 @export var label: String = ""
 @export var description: String = ""
 @export var icon: String = ""
+## Size of the logo within its home page tile (1 = fills the tile).
+@export_range(0.1, 1.0, 0.01) var logo_scale: float = 1.0
 
 
 ## Reads the site_logo assigned on the scene's root Site node, so the logo
